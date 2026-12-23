@@ -5,6 +5,7 @@ import java.time.LocalDate;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -26,11 +27,14 @@ public class Pasaporte {
     private LocalDate fechaEmision;
 
     // declarar una persona porq ese pasaporte tiene una persona
-    @OneToOne(cascade ={ CascadeType.MERGE , CascadeType.PERSIST }) // CADA VEZ Q PERSISTA UN PASAPORTE EN CASCADA SE VA APERSISTIR LA PERSONA 
+    @OneToOne(cascade ={ CascadeType.MERGE , CascadeType.PERSIST } , fetch = FetchType.EAGER) // CADA VEZ Q PERSISTA UN PASAPORTE EN CASCADA SE VA APERSISTIR LA PERSONA 
+    //EAGER POR DEFECTO 
+    //LAZY CARGA PERSOSA SI NO SE USA LOS DATOS DE PERSONA 
     // MERGE ACTUALIZAR
     // REMOVE ELIMINAR ENVES DE PERSIST
     //para guardar y para actualizar y guardar
     @JoinColumn(name = "pasa_id_persona")
+
     private Persona persona;
 
     public Integer getId() {

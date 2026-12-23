@@ -52,10 +52,19 @@ public class Main implements QuarkusApplication {
          * 
          * this.pasaporteService.insertar(pas2);
          */
-        Persona persona = this.personaService.buscarPorId(1);
-        System.out.println(persona);
+        /*
+         * Persona persona = this.personaService.buscarPorId(1);
+         * System.out.println(persona);
+         */
+
         Pasaporte pass = this.pasaporteService.buscarPorId(1);
-        System.out.println(pass);
+        System.out.println(pass.getNumero());
+        System.out.println(pass.getFechaEmision());
+
+       /*  System.out.println(pass);
+        Persona per = pass.getPersona();
+        System.out.println(per); */
+
         return 0;
     }
 }

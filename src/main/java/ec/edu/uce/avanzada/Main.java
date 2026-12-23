@@ -27,6 +27,8 @@ public class Main implements QuarkusApplication {
 
         System.out.println(" Corriendo Quarkus");
 
+
+        System.out.println("Taller 23 ");
         // Insertar persona sin pasaporte
         /*
          * Persona p1 = new Persona();

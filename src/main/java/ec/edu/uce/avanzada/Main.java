@@ -1,9 +1,12 @@
 package ec.edu.uce.avanzada;
 
-import ec.edu.uce.avanzada.application.PasaporteService;
-import ec.edu.uce.avanzada.application.PersonaService;
-import ec.edu.uce.avanzada.domain.model.Pasaporte;
-import ec.edu.uce.avanzada.domain.model.Persona;
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
+
+import ec.edu.uce.avanzada.application.ClienteService;
+import ec.edu.uce.avanzada.domain.model.Cliente;
+import ec.edu.uce.avanzada.domain.model.Pedido;
 import io.quarkus.runtime.Quarkus;
 import io.quarkus.runtime.QuarkusApplication;
 import io.quarkus.runtime.annotations.QuarkusMain;
@@ -13,10 +16,7 @@ import jakarta.inject.Inject;
 public class Main implements QuarkusApplication {
 
     @Inject
-    private PersonaService personaService;
-
-    @Inject
-    private PasaporteService pasaporteService;
+    private ClienteService clienteService;
 
     public static void main(String[] args) {
         Quarkus.run(Main.class, args);
@@ -25,46 +25,35 @@ public class Main implements QuarkusApplication {
     @Override
     public int run(String... args) throws Exception {
 
-        System.out.println(" Corriendo Quarkus");
+        Cliente cliente = new Cliente();
+        cliente.setNombre("Erick Capa");
+        cliente.setCedula("1234567890");
 
-        // Insertar persona sin pasaporte
-        /*
-         * Persona p1 = new Persona();
-         * p1.setCedula("1722457895");
-         * p1.setNombre("Edison");
-         * 
-         * this.personaService.insertar(p1);
-         */
+        Pedido pedido1 = new Pedido();
+        pedido1.setNumero("001");
+        pedido1.setFecha(LocalDate.now());
+        pedido1.setCliente(cliente);
 
-        // Insertar persona con su pasaporte
-        /*
-         * Persona p2 = new Persona();
-         * p2.setCedula("4546565");
-         * p2.setNombre("Daniel");
-         * // this.personaService.insertar(p2);
-         * // comento pero tengo q generar un desencadenamiento en cascada
-         * 
-         * 
-         * Pasaporte pas2 = new Pasaporte();
-         * pas2.setFechaEmision(LocalDate.now());
-         * pas2.setNumero("sasaasd435435435");
-         * pas2.setPersona(p2);
-         * 
-         * this.pasaporteService.insertar(pas2);
-         */
-        /*
-         * Persona persona = this.personaService.buscarPorId(1);
-         * System.out.println(persona);
-         */
+        Pedido pedido2 = new Pedido();
+        pedido2.setNumero("002");
+        pedido2.setFecha(LocalDate.now());
+        pedido2.setCliente(cliente);
 
-        Pasaporte pass = this.pasaporteService.buscarPorId(1);
-        System.out.println(pass.getNumero());
-        System.out.println(pass.getFechaEmision());
+        Pedido pedido3 = new Pedido();
+        pedido3.setNumero("003");
+        pedido3.setFecha(LocalDate.now());
+        pedido3.setCliente(cliente);
 
-       /*  System.out.println(pass);
-        Persona per = pass.getPersona();
-        System.out.println(per); */
+        List<Pedido> pedidos = new ArrayList<>();
+        pedidos.add(pedido1);
+        pedidos.add(pedido2);
+        pedidos.add(pedido3);
 
+        cliente.setPedidos(pedidos);
+
+        this.clienteService.insertar(cliente);
+
+        
         return 0;
     }
 }

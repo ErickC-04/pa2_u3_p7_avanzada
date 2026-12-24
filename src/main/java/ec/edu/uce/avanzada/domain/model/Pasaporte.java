@@ -27,7 +27,7 @@ public class Pasaporte {
     private LocalDate fechaEmision;
 
     // declarar una persona porq ese pasaporte tiene una persona
-    @OneToOne(cascade ={ CascadeType.MERGE , CascadeType.PERSIST } , fetch = FetchType.EAGER) // CADA VEZ Q PERSISTA UN PASAPORTE EN CASCADA SE VA APERSISTIR LA PERSONA 
+    @OneToOne(cascade ={ CascadeType.MERGE , CascadeType.PERSIST } , fetch = FetchType.LAZY) // CADA VEZ Q PERSISTA UN PASAPORTE EN CASCADA SE VA APERSISTIR LA PERSONA 
     //EAGER POR DEFECTO 
     //LAZY CARGA PERSOSA SI NO SE USA LOS DATOS DE PERSONA 
     // MERGE ACTUALIZAR

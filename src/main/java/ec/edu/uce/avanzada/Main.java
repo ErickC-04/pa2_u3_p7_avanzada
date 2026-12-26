@@ -1,24 +1,24 @@
 package ec.edu.uce.avanzada;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
-import ec.edu.uce.avanzada.application.CarnetService;
 import ec.edu.uce.avanzada.application.EstudianteService;
-import ec.edu.uce.avanzada.domain.model.Carnet;
 import ec.edu.uce.avanzada.domain.model.Estudiante;
+import ec.edu.uce.avanzada.domain.model.Matricula;
 import io.quarkus.runtime.Quarkus;
 import io.quarkus.runtime.QuarkusApplication;
 import io.quarkus.runtime.annotations.QuarkusMain;
 import jakarta.inject.Inject;
+
+
 
 @QuarkusMain
 public class Main implements QuarkusApplication {
 
     @Inject
     private EstudianteService estudianteService;
-
-    @Inject
-    private CarnetService carnetService;
 
     public static void main(String[] args) {
         Quarkus.run(Main.class, args);
@@ -27,41 +27,34 @@ public class Main implements QuarkusApplication {
     @Override
     public int run(String... args) throws Exception {
 
-        System.out.println("Corriendo Quarkus");
+        Estudiante estudiante = new Estudiante();
+        estudiante.setNombre("Erick Capa");
+        estudiante.setCarrera("Computacion");
 
-        // Insertar estudiante sin carnet
+        Matricula matricula1 = new Matricula();
+        matricula1.setNumero("MAT-001");
+        matricula1.setFecha(LocalDate.of(2025, 4, 1));
+        matricula1.setEstudiante(estudiante);
 
-        Estudiante e1 = new Estudiante();
-        e1.setNombre("Erick");
-        e1.setCarrera("Computacion");
+        Matricula matricula2 = new Matricula();
+        matricula2.setNumero("MAT-002");
+        matricula2.setFecha(LocalDate.of(2025, 10, 1));
+        matricula2.setEstudiante(estudiante);
 
-        this.estudianteService.insertar(e1);
+        Matricula matricula3 = new Matricula();
+        matricula3.setNumero("MAT-003");
+        matricula3.setFecha(LocalDate.of(2026, 4, 1));
+        matricula3.setEstudiante(estudiante);
 
-        // Insertar estudiante con su carnet
+        List<Matricula> matriculas = new ArrayList<>();
 
-        Estudiante e2 = new Estudiante();
-        e2.setNombre("Daniel");
-        e2.setCarrera("Computacion");
+        matriculas.add(matricula1);
+        matriculas.add(matricula2);
+        matriculas.add(matricula3);
 
-        Carnet carn2 = new Carnet();
-        carn2.setFechaEmision(LocalDate.now());
-        carn2.setNumero("CARN-001");
-        carn2.setEstudiante(e2);
+        estudiante.setMatriculas(matriculas);
 
-        this.carnetService.insertar(carn2);
-
-        // Buscar estudiante
-
-        Estudiante estudiante = this.estudianteService.buscarPorId(e1.getId());
-
-        System.out.println(estudiante);
-
-        // Buscar carnet
-
-        Carnet carnet = this.carnetService.buscarPorId(carn2.getId());
-
-        System.out.println(carnet);
-        System.out.println(carnet.getEstudiante());
+        this.estudianteService.insertar(estudiante);
 
         return 0;
     }

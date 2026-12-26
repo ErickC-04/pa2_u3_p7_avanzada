@@ -1,10 +1,14 @@
 package ec.edu.uce.avanzada.domain.model;
 
+import java.util.List;
+
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 
 @Entity
@@ -21,6 +25,9 @@ public class Estudiante {
 
     @Column(name = "estu_carrera")
     private String carrera;
+
+    @OneToMany(mappedBy = "estudiante", cascade = CascadeType.PERSIST)
+    private List<Matricula> matriculas;
 
     public Integer getId() {
         return id;
@@ -46,9 +53,17 @@ public class Estudiante {
         this.carrera = carrera;
     }
 
+    public List<Matricula> getMatriculas() {
+        return matriculas;
+    }
+
+    public void setMatriculas(List<Matricula> matriculas) {
+        this.matriculas = matriculas;
+    }
+
     @Override
     public String toString() {
-        return "Estudiante [id=" + id + ", nombre=" + nombre 
+        return "Estudiante [id=" + id + ", nombre=" + nombre
                 + ", carrera=" + carrera + "]";
     }
 }

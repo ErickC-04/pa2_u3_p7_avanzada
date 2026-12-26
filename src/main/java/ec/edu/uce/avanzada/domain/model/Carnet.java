@@ -14,28 +14,24 @@ import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
 
 @Entity
-@Table(name = "pasaportes")
-public class Pasaporte {
+@Table(name = "carnets")
+public class Carnet {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "pasa_id")
+    @Column(name = "carn_id")
     private Integer id;
-    @Column(name = "pasa_numero")
+
+    @Column(name = "carn_numero")
     private String numero;
-    @Column(name = "pasa_fechaEmision")
+
+    @Column(name = "carn_fechaEmision")
     private LocalDate fechaEmision;
 
-    // declarar una persona porq ese pasaporte tiene una persona
-    @OneToOne(cascade ={ CascadeType.MERGE , CascadeType.PERSIST } , fetch = FetchType.EAGER) // CADA VEZ Q PERSISTA UN PASAPORTE EN CASCADA SE VA APERSISTIR LA PERSONA 
-    //EAGER POR DEFECTO 
-    //LAZY CARGA PERSOSA SI NO SE USA LOS DATOS DE PERSONA 
-    // MERGE ACTUALIZAR
-    // REMOVE ELIMINAR ENVES DE PERSIST
-    //para guardar y para actualizar y guardar
-    @JoinColumn(name = "pasa_id_persona")
-
-    private Persona persona;
+    @OneToOne(cascade = {CascadeType.MERGE, CascadeType.PERSIST}, 
+            fetch = FetchType.EAGER)
+    @JoinColumn(name = "carn_id_estudiante")
+    private Estudiante estudiante;
 
     public Integer getId() {
         return id;
@@ -61,17 +57,17 @@ public class Pasaporte {
         this.fechaEmision = fechaEmision;
     }
 
+    public Estudiante getEstudiante() {
+        return estudiante;
+    }
+
+    public void setEstudiante(Estudiante estudiante) {
+        this.estudiante = estudiante;
+    }
+
     @Override
     public String toString() {
-        return "Pasaporte [id=" + id + ", numero=" + numero + ", fechaEmision=" + fechaEmision + "]";
+        return "Carnet [id=" + id + ", numero=" + numero 
+                + ", fechaEmision=" + fechaEmision + "]";
     }
-
-    public Persona getPersona() {
-        return persona;
-    }
-
-    public void setPersona(Persona persona) {
-        this.persona = persona;
-    }
-
 }

@@ -1,9 +1,11 @@
 package ec.edu.uce.avanzada;
 
-import ec.edu.uce.avanzada.application.PasaporteService;
-import ec.edu.uce.avanzada.application.PersonaService;
-import ec.edu.uce.avanzada.domain.model.Pasaporte;
-import ec.edu.uce.avanzada.domain.model.Persona;
+import java.time.LocalDate;
+
+import ec.edu.uce.avanzada.application.CarnetService;
+import ec.edu.uce.avanzada.application.EstudianteService;
+import ec.edu.uce.avanzada.domain.model.Carnet;
+import ec.edu.uce.avanzada.domain.model.Estudiante;
 import io.quarkus.runtime.Quarkus;
 import io.quarkus.runtime.QuarkusApplication;
 import io.quarkus.runtime.annotations.QuarkusMain;
@@ -13,10 +15,10 @@ import jakarta.inject.Inject;
 public class Main implements QuarkusApplication {
 
     @Inject
-    private PersonaService personaService;
+    private EstudianteService estudianteService;
 
     @Inject
-    private PasaporteService pasaporteService;
+    private CarnetService carnetService;
 
     public static void main(String[] args) {
         Quarkus.run(Main.class, args);
@@ -25,45 +27,41 @@ public class Main implements QuarkusApplication {
     @Override
     public int run(String... args) throws Exception {
 
-        System.out.println(" Corriendo Quarkus");
+        System.out.println("Corriendo Quarkus");
 
-        // Insertar persona sin pasaporte
-        /*
-         * Persona p1 = new Persona();
-         * p1.setCedula("1722457895");
-         * p1.setNombre("Edison");
-         * 
-         * this.personaService.insertar(p1);
-         */
+        // Insertar estudiante sin carnet
 
-        // Insertar persona con su pasaporte
-        /*
-         * Persona p2 = new Persona();
-         * p2.setCedula("4546565");
-         * p2.setNombre("Daniel");
-         * // this.personaService.insertar(p2);
-         * // comento pero tengo q generar un desencadenamiento en cascada
-         * 
-         * 
-         * Pasaporte pas2 = new Pasaporte();
-         * pas2.setFechaEmision(LocalDate.now());
-         * pas2.setNumero("sasaasd435435435");
-         * pas2.setPersona(p2);
-         * 
-         * this.pasaporteService.insertar(pas2);
-         */
-        /*
-         * Persona persona = this.personaService.buscarPorId(1);
-         * System.out.println(persona);
-         */
+        Estudiante e1 = new Estudiante();
+        e1.setNombre("Erick");
+        e1.setCarrera("Computacion");
 
-        Pasaporte pass = this.pasaporteService.buscarPorId(1);
-        System.out.println(pass.getNumero());
-        System.out.println(pass.getFechaEmision());
+        this.estudianteService.insertar(e1);
 
-       /*  System.out.println(pass);
-        Persona per = pass.getPersona();
-        System.out.println(per); */
+        // Insertar estudiante con su carnet
+
+        Estudiante e2 = new Estudiante();
+        e2.setNombre("Daniel");
+        e2.setCarrera("Computacion");
+
+        Carnet carn2 = new Carnet();
+        carn2.setFechaEmision(LocalDate.now());
+        carn2.setNumero("CARN-001");
+        carn2.setEstudiante(e2);
+
+        this.carnetService.insertar(carn2);
+
+        // Buscar estudiante
+
+        Estudiante estudiante = this.estudianteService.buscarPorId(e1.getId());
+
+        System.out.println(estudiante);
+
+        // Buscar carnet
+
+        Carnet carnet = this.carnetService.buscarPorId(carn2.getId());
+
+        System.out.println(carnet);
+        System.out.println(carnet.getEstudiante());
 
         return 0;
     }
